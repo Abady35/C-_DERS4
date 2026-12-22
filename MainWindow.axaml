@@ -1,0 +1,132 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:models="using:GunlukUygulamasi.Models"
+        x:Class="GunlukUygulamasi.MainWindow"
+        Title="Akıllı Günlük (Avalonia)"
+        Width="900"
+        Height="640"
+        MinWidth="760"
+        MinHeight="520"
+        WindowStartupLocation="CenterScreen">
+  <Grid ColumnDefinitions="1.15*, 1*" Margin="20">
+
+    <!-- Sol Panel: Yeni Günlük Giriş Formu -->
+    <Border Grid.Column="0"
+            Margin="0,0,10,0"
+            CornerRadius="12"
+            Padding="18"
+            BorderThickness="1"
+            BorderBrush="#30808080"
+            Background="#10808080">
+      <Grid RowDefinitions="Auto, Auto, Auto, *, Auto, Auto">
+
+        <!-- Başlık ve Otomatik Bilgi Kartı -->
+        <StackPanel Grid.Row="0" Spacing="6" Margin="0,0,0,12">
+          <TextBlock Text="Yeni Günlük Notu"
+                     FontSize="22"
+                     FontWeight="SemiBold" />
+          <Border CornerRadius="8" Padding="12,8" Background="#1A3B82F6">
+            <Grid ColumnDefinitions="*, Auto">
+              <StackPanel Grid.Column="0" Spacing="2" Margin="0,0,10,0">
+                <TextBlock x:Name="DateTextBlock"
+                           FontWeight="Medium"
+                           FontSize="13"
+                           Text="Tarih: Yükleniyor..." />
+                <TextBlock x:Name="WeatherTextBlock"
+                           FontSize="13"
+                           Opacity="0.85"
+                           Text="Konum ve sıcaklık alınıyor..." />
+              </StackPanel>
+              <Button Grid.Column="1"
+                      x:Name="RefreshWeatherButton"
+                      Content="Yenile"
+                      Click="OnRefreshWeatherClick"
+                      VerticalAlignment="Center" />
+            </Grid>
+          </Border>
+        </StackPanel>
+
+        <!-- Başlık Girişi -->
+        <StackPanel Grid.Row="1" Spacing="4" Margin="0,0,0,12">
+          <TextBlock Text="Başlık (isteğe bağlı)" FontSize="13" Opacity="0.8" />
+          <TextBox x:Name="TitleTextBox"
+                   Watermark="Örn: Bugünkü düşüncelerim..." />
+        </StackPanel>
+
+        <!-- Not Etiketi -->
+        <TextBlock Grid.Row="2" Text="Günlük Notunuz" FontSize="13" Opacity="0.8" Margin="0,0,0,6" />
+
+        <!-- Not Girişi -->
+        <TextBox Grid.Row="3"
+                 x:Name="ContentTextBox"
+                 Margin="0,0,0,10"
+                 AcceptsReturn="True"
+                 TextWrapping="Wrap"
+                 VerticalContentAlignment="Top"
+                 Watermark="Bugün neler yaşadın?" />
+
+        <!-- Durum Mesajı -->
+        <TextBlock Grid.Row="4"
+                   x:Name="StatusTextBlock"
+                   Margin="0,0,0,10"
+                   FontSize="12"
+                   Opacity="0.85"
+                   TextWrapping="Wrap" />
+
+        <!-- Butonlar -->
+        <StackPanel Grid.Row="5" Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right">
+          <Button Content="Temizle" Click="OnClearClick" />
+          <Button x:Name="SaveButton"
+                  Content="Notu Kaydet"
+                  Classes="accent"
+                  Click="OnSaveClick" />
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <!-- Sağ Panel: Kayıtlı Günlükler -->
+    <Border Grid.Column="1"
+            Margin="10,0,0,0"
+            CornerRadius="12"
+            Padding="18"
+            BorderThickness="1"
+            BorderBrush="#30808080"
+            Background="#10808080">
+      <Grid RowDefinitions="Auto, *, Auto">
+        <TextBlock Grid.Row="0"
+                   Margin="0,0,0,12"
+                   Text="Kaydedilen Günlükler"
+                   FontSize="18"
+                   FontWeight="SemiBold" />
+
+        <ListBox Grid.Row="1"
+                 x:Name="EntriesListBox"
+                 Margin="0,0,0,12"
+                 CornerRadius="8">
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="models:DiaryEntry">
+              <StackPanel Spacing="4" Margin="4,6">
+                <TextBlock Text="{Binding Title}"
+                           FontWeight="SemiBold"
+                           FontSize="14" />
+                <TextBlock Text="{Binding MetaLine}"
+                           FontSize="12"
+                           Opacity="0.7" />
+                <TextBlock Text="{Binding Content}"
+                           TextWrapping="Wrap"
+                           MaxLines="3"
+                           FontSize="13" />
+              </StackPanel>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+
+        <Button Grid.Row="2"
+                Content="Seçili Kaydı Sil"
+                HorizontalAlignment="Right"
+                Click="OnDeleteSelectedClick" />
+      </Grid>
+    </Border>
+
+  </Grid>
+</Window>

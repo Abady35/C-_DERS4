@@ -18,10 +18,10 @@
             BorderThickness="1"
             BorderBrush="#30808080"
             Background="#10808080">
-      <Grid RowDefinitions="Auto, Auto, Auto, *, Auto, Auto">
+      <Grid RowDefinitions="Auto, Auto, Auto, Auto, *, Auto, Auto, Auto">
 
         <!-- Başlık ve Otomatik Bilgi Kartı -->
-        <StackPanel Grid.Row="0" Spacing="6" Margin="0,0,0,12">
+        <StackPanel Grid.Row="0" Spacing="6" Margin="0,0,0,10">
           <TextBlock Text="Yeni Günlük Notu"
                      FontSize="22"
                      FontWeight="SemiBold" />
@@ -46,18 +46,35 @@
           </Border>
         </StackPanel>
 
+        <!-- 23:00 Takip Uyarı Bandı -->
+        <Border Grid.Row="1"
+                x:Name="ReminderBanner"
+                CornerRadius="8"
+                Padding="12,8"
+                Margin="0,0,0,10"
+                Background="#26EF4444"
+                BorderThickness="1"
+                BorderBrush="#80EF4444"
+                IsVisible="False">
+          <TextBlock x:Name="ReminderTextBlock"
+                     FontSize="12.5"
+                     FontWeight="Medium"
+                     TextWrapping="Wrap"
+                     Text="Bugün henüz günlük kaydı eklemediniz!" />
+        </Border>
+
         <!-- Başlık Girişi -->
-        <StackPanel Grid.Row="1" Spacing="4" Margin="0,0,0,12">
+        <StackPanel Grid.Row="2" Spacing="4" Margin="0,0,0,10">
           <TextBlock Text="Başlık (isteğe bağlı)" FontSize="13" Opacity="0.8" />
           <TextBox x:Name="TitleTextBox"
                    Watermark="Örn: Bugünkü düşüncelerim..." />
         </StackPanel>
 
         <!-- Not Etiketi -->
-        <TextBlock Grid.Row="2" Text="Günlük Notunuz" FontSize="13" Opacity="0.8" Margin="0,0,0,6" />
+        <TextBlock Grid.Row="3" Text="Günlük Notunuz" FontSize="13" Opacity="0.8" Margin="0,0,0,6" />
 
         <!-- Not Girişi -->
-        <TextBox Grid.Row="3"
+        <TextBox Grid.Row="4"
                  x:Name="ContentTextBox"
                  Margin="0,0,0,10"
                  AcceptsReturn="True"
@@ -65,8 +82,22 @@
                  VerticalContentAlignment="Top"
                  Watermark="Bugün neler yaşadın?" />
 
+        <!-- Fotoğraf Ekleme Alanı -->
+        <StackPanel Grid.Row="5" Orientation="Horizontal" Spacing="8" Margin="0,0,0,10">
+          <Button Content="Fotoğraf Ekle" Click="OnPickPhotoClick" />
+          <Button x:Name="RemovePhotoButton"
+                  Content="Kaldır"
+                  IsVisible="False"
+                  Click="OnRemovePhotoClick" />
+          <TextBlock x:Name="PhotoFileTextBlock"
+                     VerticalAlignment="Center"
+                     FontSize="12"
+                     Opacity="0.8"
+                     Text="Fotoğraf seçilmedi" />
+        </StackPanel>
+
         <!-- Durum Mesajı -->
-        <TextBlock Grid.Row="4"
+        <TextBlock Grid.Row="6"
                    x:Name="StatusTextBlock"
                    Margin="0,0,0,10"
                    FontSize="12"
@@ -74,7 +105,7 @@
                    TextWrapping="Wrap" />
 
         <!-- Butonlar -->
-        <StackPanel Grid.Row="5" Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right">
+        <StackPanel Grid.Row="7" Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right">
           <Button Content="Temizle" Click="OnClearClick" />
           <Button x:Name="SaveButton"
                   Content="Notu Kaydet"
@@ -102,13 +133,20 @@
         <ListBox Grid.Row="1"
                  x:Name="EntriesListBox"
                  Margin="0,0,0,12"
-                 CornerRadius="8">
+                 CornerRadius="8"
+                 DoubleTapped="OnEntryDoubleTapped">
           <ListBox.ItemTemplate>
             <DataTemplate x:DataType="models:DiaryEntry">
               <StackPanel Spacing="4" Margin="4,6">
-                <TextBlock Text="{Binding Title}"
-                           FontWeight="SemiBold"
-                           FontSize="14" />
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <TextBlock Text="{Binding Title}"
+                             FontWeight="SemiBold"
+                             FontSize="14" />
+                  <TextBlock Text="{Binding PhotoBadge}"
+                             FontSize="12"
+                             Opacity="0.8"
+                             VerticalAlignment="Center" />
+                </StackPanel>
                 <TextBlock Text="{Binding MetaLine}"
                            FontSize="12"
                            Opacity="0.7" />
@@ -121,10 +159,10 @@
           </ListBox.ItemTemplate>
         </ListBox>
 
-        <Button Grid.Row="2"
-                Content="Seçili Kaydı Sil"
-                HorizontalAlignment="Right"
-                Click="OnDeleteSelectedClick" />
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right">
+          <Button Content="Detayı Göster" Click="OnOpenDetailClick" />
+          <Button Content="Seçili Kaydı Sil" Click="OnDeleteSelectedClick" />
+        </StackPanel>
       </Grid>
     </Border>
 

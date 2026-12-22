@@ -59,13 +59,15 @@ public sealed class JsonDiaryRepository : IDiaryRepository
         public string Content { get; set; } = string.Empty;
         public string City { get; set; } = "Bilinmiyor";
         public double? TemperatureCelsius { get; set; }
+        public string? PhotoPath { get; set; }
 
         public DiaryEntry ToEntity() => new(Id, CreatedAt)
         {
             Title = Title,
             Content = Content,
             City = City,
-            TemperatureCelsius = TemperatureCelsius
+            TemperatureCelsius = TemperatureCelsius,
+            PhotoPath = PhotoPath
         };
 
         public static DiaryEntryDto FromEntity(DiaryEntry entry) => new()
@@ -75,7 +77,8 @@ public sealed class JsonDiaryRepository : IDiaryRepository
             Title = entry.Title,
             Content = entry.Content,
             City = entry.City,
-            TemperatureCelsius = entry.TemperatureCelsius
+            TemperatureCelsius = entry.TemperatureCelsius,
+            PhotoPath = entry.PhotoPath
         };
     }
 }

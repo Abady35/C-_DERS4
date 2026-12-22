@@ -10,6 +10,7 @@ public sealed class DiaryEntry : BaseRecord
     private string _content = string.Empty;
     private string _city = "Bilinmiyor";
     private double? _temperatureCelsius;
+    private string? _photoPath;
 
     public string Title
     {
@@ -44,6 +45,16 @@ public sealed class DiaryEntry : BaseRecord
             _temperatureCelsius = value;
         }
     }
+
+    public string? PhotoPath
+    {
+        get => _photoPath;
+        set => _photoPath = string.IsNullOrWhiteSpace(value) ? null : value.Trim();
+    }
+
+    public bool HasPhoto => !string.IsNullOrWhiteSpace(PhotoPath) && File.Exists(PhotoPath);
+
+    public string PhotoBadge => HasPhoto ? "📷 Fotoğraflı" : string.Empty;
 
     public string TemperatureDisplay =>
         TemperatureCelsius.HasValue ? $"{TemperatureCelsius.Value:F1} °C" : "Alınamadı";

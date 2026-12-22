@@ -61,3 +61,4 @@ C:\Users\abadi\Desktop\C#_DERS4\bin\Debug\net10.0\runtimes\win-x86\native\libSki
 C:\Users\abadi\Desktop\C#_DERS4\obj\Debug\net10.0\GunlukUy.F92B702A.Up2Date
 C:\Users\abadi\Desktop\C#_DERS4\obj\Debug\net10.0\GunlukUygulamasi.genruntimeconfig.cache
 C:\Users\abadi\Desktop\C#_DERS4\obj\Debug\net10.0\ref\GunlukUygulamasi.dll
+C:\Users\abadi\Desktop\C#_DERS4\obj\Debug\net10.0\GunlukUygulamasi.sourcelink.json

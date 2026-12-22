@@ -1,0 +1,63 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="GunlukUygulamasi.EntryDetailWindow"
+        Title="Günlük Detayı"
+        Width="680"
+        Height="620"
+        MinWidth="500"
+        MinHeight="420"
+        WindowStartupLocation="CenterOwner">
+  <Grid RowDefinitions="Auto, *, Auto" Margin="20">
+
+    <!-- Üst Bilgi -->
+    <Border Grid.Row="0"
+            CornerRadius="10"
+            Padding="14"
+            Margin="0,0,0,12"
+            Background="#1A3B82F6">
+      <StackPanel Spacing="4">
+        <TextBlock x:Name="DetailTitleTextBlock"
+                   FontSize="20"
+                   FontWeight="SemiBold"
+                   TextWrapping="Wrap" />
+        <TextBlock x:Name="DetailMetaTextBlock"
+                   FontSize="13"
+                   Opacity="0.85" />
+      </StackPanel>
+    </Border>
+
+    <!-- İçerik ve Fotoğraf -->
+    <ScrollViewer Grid.Row="1">
+      <StackPanel Spacing="14">
+        <Border x:Name="PhotoBorder"
+                CornerRadius="10"
+                Padding="8"
+                BorderThickness="1"
+                BorderBrush="#30808080"
+                IsVisible="False">
+          <Image x:Name="DetailImage"
+                 MaxHeight="320"
+                 Stretch="Uniform" />
+        </Border>
+
+        <Border CornerRadius="10"
+                Padding="14"
+                BorderThickness="1"
+                BorderBrush="#30808080"
+                Background="#10808080">
+          <TextBlock x:Name="DetailContentTextBlock"
+                     FontSize="14"
+                     LineHeight="22"
+                     TextWrapping="Wrap" />
+        </Border>
+      </StackPanel>
+    </ScrollViewer>
+
+    <!-- Alt Buton -->
+    <Button Grid.Row="2"
+            Content="Kapat"
+            Margin="0,12,0,0"
+            HorizontalAlignment="Right"
+            Click="OnCloseClick" />
+  </Grid>
+</Window>
